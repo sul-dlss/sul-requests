@@ -46,7 +46,13 @@ module StubAeonClient
 
     private
 
+    def earliest_appointment_date
+      Time.zone.today + policies.first.fetch('appointmentMinLeadDays', 0).days
+    end
+
     def open_hours_on(date)
+      return [] if date < earliest_appointment_date
+
       openHours.select { |h| h['dayOfWeek'] == date.wday }
     end
 
