@@ -1,0 +1,11 @@
+<% if @errors.any? %>
+  <%= turbo_stream.update 'feedback-errors' do %>
+    <%= render(AlertComponent.new(type: :warning)) { safe_join(@errors, tag.br) } %>
+  <% end %>
+<% else %>
+  <%= turbo_stream.update 'feedback-errors', '' %>
+  <%= turbo_stream.action :close, 'feedback-form' %>
+  <%= turbo_stream.append 'toast-area' do %>
+    <%= render(ToastComponent.new) { t('sul_requests.feedback_form.success_html') } %>
+  <% end %>
+<% end %>

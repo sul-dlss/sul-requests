@@ -6,48 +6,39 @@
 class FeedbackFormsController < ApplicationController
   def new; end
 
-  def create # rubocop:disable Metrics/AbcSize
-    FeedbackMailer.submit_feedback(params, request.remote_ip, request.host).deliver_now if valid?
-
+  def create
     respond_to do |format|
-      format.json { render json: feedback_flash_messages }
-      format.html { redirect_to url_from(params[:url]) || root_url, flash: feedback_flash_messages }
+      format.turbo_stream do
+        @errors = validation_errors
+        if @errors.empty?
+          FeedbackMailer.submit_feedback(params, request.remote_ip, request.host).deliver_now
+        else
+          render status: :unprocessable_content
+        end
+      end
     end
   end
 
-  protected
+  private
 
-  def url_regex
-    %r/.*href=.*|.*url=.*|.*https?:\/{2}.*/i
-  end
-
-  # rubocop:disable Metrics/AbcSize
-  def errors
+  def validation_errors
     errors = []
-    errors << 'You must pass the reCAPTCHA challenge' if !current_user.authenticated? && !verify_recaptcha
+    errors << 'You must pass the reCAPTCHA challenge' unless captcha_valid?
+    errors << 'An email address is required' if params[:to].blank?
     errors << 'A message is required' if params[:message].blank?
     if params[:email_address].present?
-      errors << 'You have filled in a field that makes you appear as a spammer.' \
+      errors << 'You have filled in a field that makes you appear as a spammer. ' \
                 'Please follow the directions for the individual form fields.'
     end
-    if params[:user_agent].to_s =~ url_regex || params[:viewport].to_s =~ url_regex
-      errors << 'Your message appears to be spam, and has not been sent.'
-    end
+    errors << 'Your message appears to be spam, and has not been sent.' if spam_url?
     errors
   end
 
-  # rubocop:enable Metrics/AbcSize
-  def valid?
-    errors.empty?
+  def captcha_valid?
+    current_user.authenticated? || verify_recaptcha
   end
 
-  def feedback_flash_messages
-    feedback_messages = {}
-    if valid?
-      feedback_messages[:success] = t 'sul_requests.feedback_form.success'
-    else
-      feedback_messages[:warning] = errors.join('<br/>')
-    end
-    feedback_messages
+  def spam_url?
+    [params[:user_agent], params[:viewport]].any? { |value| value.to_s.match?(%r{href=|url=|https?://}i) }
   end
 end
