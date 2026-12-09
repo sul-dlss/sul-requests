@@ -111,3 +111,9 @@ application.register("submit-gate", SubmitGateController)
 
 import PopoverController from "./popover_controller"
 application.register("popover", PopoverController)
+
+import FeedbackFormController from "./feedback_form_controller"
+application.register("feedback-form", FeedbackFormController)
+
+import ToastController from "./toast_controller"
+application.register("toast", ToastController)

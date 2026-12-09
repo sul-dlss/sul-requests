@@ -1,0 +1,7 @@
+<%= form_with url: feedback_form_path, id: 'feedback-standalone-form', class: 'p-3', data: { controller: 'feedback-form', action: 'turbo:submit-end->feedback-form#submitEnd' } do |form| %>
+  <%= form.hidden_field :form_format, value: 'standalone' %>
+  <%= render Feedback::FieldsComponent.new(form:, reporting_url:) %>
+  <div class="d-flex justify-content-end mt-3">
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </div>
+<% end %>

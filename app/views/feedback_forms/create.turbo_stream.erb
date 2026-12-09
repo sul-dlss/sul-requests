@@ -1,0 +1,16 @@
+<% if errors.any? %>
+  <%= turbo_stream.append 'toast-area' do %>
+    <%= render(ToastComponent.new(type: :warning)) { safe_join(errors, tag.br) } %>
+  <% end %>
+<% else %>
+  <% success_toast = render(ToastComponent.new(type: :success)) { t('sul_requests.feedback_form.success_html') } %>
+  <% if params[:form_format] == 'standalone' %>
+    <%= turbo_stream.replace 'feedback-standalone-form' do %>
+      <%= render(AlertComponent.new(type: :success, classes: 'm-3')) { t('sul_requests.feedback_form.success_html') } %>
+    <% end %>
+    <%= turbo_stream.action :appendToOpener, 'toast-area', success_toast %>
+  <% else %>
+    <%= turbo_stream.action :close, 'feedback-form' %>
+    <%= turbo_stream.append 'toast-area', success_toast %>
+  <% end %>
+<% end %>

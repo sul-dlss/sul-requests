@@ -4,14 +4,19 @@
 #  Controller to handle feedback from app
 ###
 class FeedbackFormsController < ApplicationController
+  helper_method :errors
+
   def new; end
 
-  def create # rubocop:disable Metrics/AbcSize
-    FeedbackMailer.submit_feedback(params, request.remote_ip, request.host).deliver_now if valid?
-
+  def create
     respond_to do |format|
-      format.json { render json: feedback_flash_messages }
-      format.html { redirect_to url_from(params[:url]) || root_url, flash: feedback_flash_messages }
+      format.turbo_stream do
+        if valid?
+          FeedbackMailer.submit_feedback(params, request.remote_ip, request.host).deliver_now
+        else
+          render status: :unprocessable_content
+        end
+      end
     end
   end
 
@@ -21,8 +26,12 @@ class FeedbackFormsController < ApplicationController
     %r/.*href=.*|.*url=.*|.*https?:\/{2}.*/i
   end
 
-  # rubocop:disable Metrics/AbcSize
   def errors
+    @errors ||= validation_errors
+  end
+
+  # rubocop:disable Metrics/AbcSize
+  def validation_errors
     errors = []
     errors << 'You must pass the reCAPTCHA challenge' if !current_user.authenticated? && !verify_recaptcha
     errors << 'A message is required' if params[:message].blank?
@@ -39,15 +48,5 @@ class FeedbackFormsController < ApplicationController
   # rubocop:enable Metrics/AbcSize
   def valid?
     errors.empty?
-  end
-
-  def feedback_flash_messages
-    feedback_messages = {}
-    if valid?
-      feedback_messages[:success] = t 'sul_requests.feedback_form.success'
-    else
-      feedback_messages[:warning] = errors.join('<br/>')
-    end
-    feedback_messages
   end
 end

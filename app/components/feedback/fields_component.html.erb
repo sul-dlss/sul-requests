@@ -1,0 +1,26 @@
+<span class="d-none">
+  <%= form.label :email_address, 'Ignore this text box. It is used to detect spammers. If you enter anything into this text box, your message will not be sent.' %><br>
+  <%= form.email_field :email_address %><br>
+  <%= form.hidden_field :user_agent, data: { feedback_form_target: 'userAgent' } %>
+  <%= form.hidden_field :viewport, data: { feedback_form_target: 'viewport' } %>
+  <%= form.hidden_field :url, value: reporting_url %>
+</span>
+<div class="mb-3">
+  <%= form.label :name, 'Name', class: 'px-0 fw-bold mb-2' %>
+  <%= form.text_field :name, class: 'form-control', placeholder: 'Enter your name' %>
+</div>
+<div class="mb-3">
+  <%= form.label :to, 'Email', class: 'px-0 fw-bold mb-2 required-label' %>
+  <%= form.email_field :to, class: 'form-control', required: true, placeholder: 'Enter your email' %>
+</div>
+<div class="mb-3">
+  <%= form.label :message, 'Message', class: 'px-0 fw-bold mb-2 required-label' %>
+  <%= form.text_area :message, rows: 2, class: 'form-control', required: true, placeholder: 'Enter your message' %>
+</div>
+
+<% unless helpers.current_user&.sso_user? %>
+  <div class="mb-3 requests-captcha">
+    Stanford affiliates: <%= link_to 'Log in', login_by_sunetid_path(referrer: request.original_url), class: 'su-underline text-digital-red-light' %> to skip Captcha.
+    <%= helpers.recaptcha_tags %>
+  </div>
+<% end %>

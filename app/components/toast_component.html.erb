@@ -1,0 +1,6 @@
+<%= tag.div class: 'toast', role: 'alert', aria: { atomic: true, live: 'assertive' }, data: { controller: 'toast', action: 'hidden.bs.toast->toast#remove', bs_delay: 8000 } do %>
+  <div class="toast-body d-flex justify-content-between gap-2">
+    <div class="d-flex align-items-center"><i class="<%= icon_class %> fs-4 me-3" aria-hidden="true"></i><div><%= content %></div></div>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+  </div>
+<% end %>

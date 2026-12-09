@@ -1,0 +1,26 @@
+<%= render ModalComponent.new(id: 'feedback-form', size: :lg, data: { controller: 'feedback-form' }) do |component| %>
+  <% component.with_custom_header do %>
+    <div class="d-flex flex-row align-items-center flex-wrap w-100">
+      <h2 class="modal-title order-1 me-auto" id="<%= component.title_id %>">Send feedback</h2>
+      <%= link_to feedback_form_path, target: '_blank', rel: 'opener', data: { action: 'feedback-form#hideModal' }, class: 'order-3 order-sm-2 new-tab-link mt-2 mt-sm-0 me-sm-3 su-underline' do %>
+        <i class="bi bi-box-arrow-up-right me-1"></i>Open form in new tab
+      <% end %>
+      <button type="button" class="btn-close order-2 order-sm-3 ms-auto ms-sm-0" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+  <% end %>
+  <% component.with_banner do %>
+    <div class="d-flex gap-1 bg-stanford-10-black py-1 px-3 border">
+      <span class="flex-shrink-0">Reporting from:</span>
+      <span class="text-break"><%= request.original_url %></span>
+    </div>
+  <% end %>
+  <% component.with_body do %>
+    <%= form_with url: feedback_form_path, id: 'feedback-modal-form', data: { action: 'turbo:submit-end->feedback-form#submitEnd' } do |form| %>
+      <%= render Feedback::FieldsComponent.new(form:, reporting_url: request.original_url) %>
+    <% end %>
+  <% end %>
+  <% component.with_footer do %>
+    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Close</button>
+    <button type="submit" class="btn btn-primary" form="feedback-modal-form">Submit</button>
+  <% end %>
+<% end %>
