@@ -1,0 +1,6 @@
+<%= form_with url: feedback_form_path, namespace: :feedback, id: 'feedback-standalone-form', class: 'p-3' do |form| %>
+  <%= render Feedback::FieldsComponent.new(form:, reporting_url:) %>
+  <div class="d-flex justify-content-end mt-3">
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </div>
+<% end %>

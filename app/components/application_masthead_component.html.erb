@@ -39,4 +39,4 @@
     </div>
   </div>
 <% end %>
-<%= render 'feedback_forms/modal' unless current_page?(feedback_form_path) %>
+<%= render Feedback::ModalComponent.new unless current_page?(feedback_form_path) %>
