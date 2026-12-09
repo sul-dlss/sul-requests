@@ -114,3 +114,6 @@ application.register("popover", PopoverController)
 
 import GlobalAlertController from "./global_alert_controller"
 application.register("global-alert", GlobalAlertController)
+
+import ToastController from "./toast_controller"
+application.register("toast", ToastController)

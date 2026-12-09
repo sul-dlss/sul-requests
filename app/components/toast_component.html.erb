@@ -1,0 +1,9 @@
+<%= tag.div class: 'toast', aria: { atomic: true }, data: { controller: 'toast', action: 'hidden.bs.toast->toast#remove', bs_delay: 8000 } do %>
+  <div class="toast-body <%= background_class %> text-white">
+    <div class="d-flex">
+      <i class="bi <%= icon_class %> fs-3 me-3 align-self-center d-flex justify-content-center" aria-hidden="true"></i>
+      <div><%= content %></div>
+      <button type="button" class="btn btn-close btn-close-white me-2 ms-auto align-self-center" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+<% end %>

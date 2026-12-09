@@ -966,6 +966,17 @@ main:not(:has(#requests li:not([hidden]), turbo-frame[busy])) .no-requests {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  #toast-area .toast {
+    transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.25, 1.35);
+
+    &.showing {
+      opacity: 1;
+      transform: translateX(calc(100% + 30px));
+    }
+  }
+}
+
 .required-placeholder {
   position: absolute;
   width: 0;
