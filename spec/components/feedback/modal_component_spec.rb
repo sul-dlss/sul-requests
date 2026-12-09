@@ -16,13 +16,16 @@ RSpec.describe Feedback::ModalComponent, type: :component do
     expect(page).to have_field('url', type: :hidden, with: 'http://test.host/patron_requests/new')
   end
 
-  it 'opens the form in a new tab' do
-    expect(page).to have_link('Open form in new tab', href: '/feedback') { |link| link[:target] == '_blank' }
+  it 'opens the form in a new tab that can show its result in this window' do
+    expect(page).to have_link('Open form in new tab', href: '/feedback') do |link|
+      link[:target] == '_blank' && link[:rel] == 'opener'
+    end
   end
 
   it 'submits the modal form from the footer' do
     expect(page).to have_field('Message', type: :textarea)
     expect(page).to have_button('Submit', type: 'submit') { |button| button[:form] == 'feedback-modal-form' }
     expect(page).to have_button('Close', type: 'button')
+    expect(page).to have_no_field('form_format', type: :hidden)
   end
 end

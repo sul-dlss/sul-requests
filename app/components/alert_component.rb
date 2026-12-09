@@ -16,8 +16,10 @@ class AlertComponent < ViewComponent::Base
     danger: 'alert-danger'
   }.freeze
 
-  def initialize(type:, dismissable: false, classes: [], icon_classes: [], with_icon: true, dismiss_key: nil) # rubocop:disable Metrics/ParameterLists
+  # rubocop:disable-next Metrics/ParameterLists
+  def initialize(type:, dismissable: false, classes: [], icon_classes: [], with_icon: true, dismiss_key: nil, role: 'alert')
     @type = type
+    @role = role
     @dismissable = dismissable
     @classes = Array(classes)
     @icon_classes = Array(icon_classes)
@@ -25,7 +27,7 @@ class AlertComponent < ViewComponent::Base
     @dismiss_key = dismiss_key
   end
 
-  attr_reader :type, :with_icon, :dismiss_key
+  attr_reader :type, :role, :with_icon, :dismiss_key
 
   def dismissable?
     @dismissable

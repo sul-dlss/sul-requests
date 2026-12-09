@@ -103,5 +103,39 @@ RSpec.describe 'FeedbackForm', type: :feature do
       expect(page).to have_no_css('#feedback-form', visible: :visible)
       expect(ActionMailer::Base.deliveries.last.body).to include('This is only a test')
     end
+
+    it 'shows the toast in the original tab and closes the new tab' do
+      visit root_path(tab: 'requests')
+      reporting_url = current_url
+      click_on 'Feedback'
+      feedback_window = window_opened_by { click_on 'Open form in new tab' }
+      expect(page).to have_no_css('#feedback-form', visible: :visible)
+
+      within_window feedback_window do
+        expect(page).to have_text('Reporting from:')
+        expect(page).to have_text(reporting_url)
+        fill_in 'Email', with: 'test@example.com'
+        fill_in 'Message', with: 'This is only a test'
+        click_on 'Submit'
+      end
+
+      expect(page).to have_css('.toast', text: 'Your feedback has been sent.')
+      expect(feedback_window).to be_closed
+    end
+  end
+
+  context 'when sending feedback from the feedback page', :js do
+    before { stub_current_user(user) }
+
+    it 'replaces the form with a confirmation' do
+      visit feedback_form_path
+      fill_in 'Email', with: 'test@example.com'
+      fill_in 'Message', with: 'This is only a test'
+      click_on 'Submit'
+
+      expect(page).to have_css('[role="status"]', text: 'Your feedback has been sent.')
+      expect(page).to have_no_field('Message')
+      expect(page).to have_no_css('.toast')
+    end
   end
 end
