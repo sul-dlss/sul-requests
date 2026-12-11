@@ -8,6 +8,9 @@ class User < ApplicationRecord
 
   has_many :patron_requests, dependent: :nullify
 
+  # A visitor can have the same email as an expired SSO or library ID user, so visitor lookups by email must skip those users.
+  scope :visitors, -> { where(sunetid: [nil, ''], library_id: [nil, '']) }
+
   attr_writer :ldap_group_string, :affiliation, :otp_authenticated
   attr_accessor :ip_address, :patron_key
 
@@ -45,6 +48,7 @@ class User < ApplicationRecord
     patron&.university_id || univ_id
   end
 
+  # This turns nil into '', so a query for users without a library ID must match both nil and ''.
   def library_id=(library_id)
     super(library_id.to_s.upcase)
   end

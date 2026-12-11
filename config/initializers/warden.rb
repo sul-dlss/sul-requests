@@ -101,7 +101,7 @@ Warden::Strategies.add(:register_visitor) do
     # allow bypassing OTP authentication in non-production environments for easier testing
     return true if !Rails.env.production? && params['code'] == '000000'
 
-    user = User.find_by(email: params['patron_email'])
+    user = User.visitors.find_by(email: params['patron_email'])
     return unless user&.persisted?
     return false unless params['code'].present?
 

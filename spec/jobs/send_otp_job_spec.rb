@@ -30,15 +30,25 @@ RSpec.describe SendOtpJob do
     end
   end
 
-  context 'with a SUNet user' do
-    before { User.create!(email:, sunetid: 'jdoe') }
+  context 'with a SUNet user that has the same email' do
+    let!(:sso_user) { User.create!(email:, sunetid: 'jdoe') }
 
-    it 'does not raise an error that would retry the job' do
-      expect { described_class.perform_now(email) }.not_to raise_error
+    it 'sends the OTP challenge for a separate visitor user' do
+      expect do
+        described_class.perform_now(email)
+      end.to send_email(to: email, subject: 'Your one-time code')
+
+      code = ActionMailer::Base.deliveries.last.body.raw_source.match(%r{<strong>(\d{6})</strong>})[1]
+      expect(User.visitors.find_by(email:).totp.verify(code)).to be_truthy
+      expect(sso_user.reload.otp_secret).to be_nil
     end
+  end
 
-    it 'does not send an OTP challenge email' do
-      expect { described_class.perform_now(email) }.not_to send_email
+  context 'with a library ID user that has the same email' do
+    before { User.create!(email:, library_id: '12345') }
+
+    it 'creates a separate visitor user' do
+      expect { described_class.perform_now(email) }.to change(User, :count).by(1)
     end
   end
 end

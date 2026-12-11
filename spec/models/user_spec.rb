@@ -14,6 +14,22 @@ RSpec.describe User do
     end
   end
 
+  describe '.visitors' do
+    it 'excludes SSO and library ID users' do
+      visitor = described_class.create!(email: 'someone@example.com')
+      described_class.create!(email: 'someone@example.com', sunetid: 'someone')
+      described_class.create!(email: 'someone@example.com', library_id: '12345')
+
+      expect(described_class.visitors.where(email: 'someone@example.com')).to contain_exactly(visitor)
+    end
+
+    it 'finds visitor users that it created' do
+      visitor = described_class.visitors.create!(email: 'someone@example.com')
+
+      expect(described_class.visitors.find_by(email: 'someone@example.com')).to eq visitor
+    end
+  end
+
   describe '#sucard_number=' do
     it 'sets the library_id omitings the first 5 digits' do
       expect(user.library_id).to be_blank

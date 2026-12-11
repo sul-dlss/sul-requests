@@ -59,7 +59,7 @@ class CurrentUser
 
   def name_email_user
     if Settings.features.authenticate_name_email_users && data['otp_authenticated']
-      User.find_or_create_by(email: data['email']).tap do |user|
+      User.visitors.find_or_create_by(email: data['email']).tap do |user|
         update_session_attributes(user)
       end
     else

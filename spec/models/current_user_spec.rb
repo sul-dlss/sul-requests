@@ -82,5 +82,26 @@ RSpec.describe CurrentUser do
         expect(user.email).to eq 'some-user@stanford.edu'
       end
     end
+
+    context 'with an OTP-authenticated visitor whose email belongs to a SUNet user' do
+      let(:user_attr) do
+        {
+          name: 'some-user',
+          email: 'some-user@stanford.edu',
+          shibboleth: false,
+          otp_authenticated: true
+        }
+      end
+
+      before do
+        allow(Settings.features).to receive(:authenticate_name_email_users).and_return(true)
+        User.create!(email: 'some-user@stanford.edu', sunetid: 'some-user')
+      end
+
+      it 'returns a visitor user instead of the SUNet user' do
+        expect(user).to be_name_email_user
+        expect(user).not_to be_sso_user
+      end
+    end
   end
 end
