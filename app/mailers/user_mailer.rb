@@ -12,4 +12,12 @@ class UserMailer < ApplicationMailer
       subject: 'Your one-time code'
     )
   end
+
+  # Sent in place of a one-time code when the email belongs to an active library account
+  def visitor_login_unavailable(email)
+    mail(
+      to: email,
+      subject: 'Log in with your Stanford account'
+    )
+  end
 end
