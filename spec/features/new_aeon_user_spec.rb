@@ -119,6 +119,69 @@ RSpec.describe 'Creating new accounts for patrons', :js do
     end
   end
 
+  context 'with a name/email user that has an SSO Aeon account' do
+    let(:email) { 'former@stanford.edu' }
+
+    before do
+      login_as(CurrentUser.new(name: 'Former User', email:, otp_authenticated: true))
+    end
+
+    context 'when the Aeon account is cleared' do
+      before do
+        StubAeonClient::User.create(username: email, authType: 'Default', eMailAddress: email, cleared: 'Yes',
+                                    firstName: 'Former', lastName: 'User')
+      end
+
+      it 'makes the user accept the terms again and revokes their clearance' do
+        visit new_archives_request_path(value: 'http://example.com/ead.xml')
+
+        expect(page).to have_text('Account information')
+        fill_in 'Address', with: '560 Escondido Mall'
+        fill_in 'City', with: 'Stanford'
+        fill_in 'State or province', with: 'CA'
+        fill_in 'Zip code', with: '94305'
+        fill_in 'Country', with: 'USA'
+
+        click_button 'Continue'
+        check('I agree to these terms')
+
+        expect do
+          click_button 'Submit'
+          expect(page).to have_text('New request')
+        end.not_to change(StubAeonClient::User, :count)
+
+        expect(StubAeonClient::User.find_by(username: email)).to have_attributes(
+          authType: 'Aeon', cleared: 'No', firstName: 'Former User', lastName: ''
+        )
+      end
+    end
+
+    context 'when the Aeon account is not cleared' do
+      before do
+        StubAeonClient::User.create(username: email, authType: 'Default', eMailAddress: email, cleared: 'No')
+      end
+
+      it 'makes the user accept the terms again' do
+        visit new_archives_request_path(value: 'http://example.com/ead.xml')
+
+        expect(page).to have_text('Account information')
+      end
+    end
+
+    context 'when the Aeon account is blocked' do
+      before do
+        StubAeonClient::User.create(username: email, authType: 'Default', eMailAddress: email, cleared: 'B')
+      end
+
+      it 'does not render the Aeon terms' do
+        visit new_archives_request_path(value: 'http://example.com/ead.xml')
+
+        expect(page).to have_text('New request')
+        expect(page).to have_no_text('I agree to these terms')
+      end
+    end
+  end
+
   context 'with a name/email user' do
     let(:user) { nil }
     let(:current_user) { nil }

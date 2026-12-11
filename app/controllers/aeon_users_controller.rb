@@ -13,7 +13,8 @@ class AeonUsersController < ApplicationController
   def new; end
 
   def create
-    aeon_client.create_user(user_data:) if aeon_terms_param
+    register_visitor if aeon_terms_param
+
     redirect_to params[:referrer]
   end
 
@@ -26,6 +27,17 @@ class AeonUsersController < ApplicationController
   end
 
   private
+
+  def register_visitor
+    aeon_user = current_user.aeon
+    return unless aeon_user.registration_required?(visitor: current_user.name_email_user?)
+
+    if aeon_user.persisted?
+      aeon_client.update_user(username: aeon_user.username, user_data:)
+    else
+      aeon_client.create_user(user_data:)
+    end
+  end
 
   def aeon_terms_param
     ActiveModel::Type::Boolean.new.cast(params.expect(:aeon_terms))
@@ -42,13 +54,14 @@ class AeonUsersController < ApplicationController
   end
 
   def user_data
-    required_user_params = [:email_address, :address, :city, :state_or_province, :zip_code, :country, :first_name]
+    required_user_params = [:email_address, :address, :city, :state_or_province, :zip_code, :country, :full_name]
     optional_user_params = [:phone, :address2]
 
     params.require(required_user_params)
     hash_params = params.permit(required_user_params + optional_user_params).to_h
+    full_name = hash_params.delete(:full_name)
 
-    AeonClient::UserData.with_defaults.with(**hash_params)
+    AeonClient::UserData.with_defaults.with(**hash_params, first_name: full_name, last_name: '')
   end
 
   def folio_user_data # rubocop:disable Metrics/MethodLength, Metrics/AbcSize

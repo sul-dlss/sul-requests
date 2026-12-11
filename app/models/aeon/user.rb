@@ -50,6 +50,12 @@ module Aeon
       sso_auth? && email_address.blank? && cleared == 'NEW'
     end
 
+    def registration_required?(visitor:)
+      return false if cleared == 'B'
+
+      !persisted? || stub? || (visitor && sso_auth?)
+    end
+
     def own_requests
       @own_requests ||= Aeon::RequestFinders.new(self.class.aeon_client.requests_for(username:))
     end
