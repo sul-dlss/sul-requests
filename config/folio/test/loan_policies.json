@@ -54,6 +54,22 @@
     }
   },
   {
+    "id": "13576f79-e69e-41c5-b54e-b6a811ff80dc",
+    "name": "3week-norenew-7daygrace",
+    "description": "Loan policy for ILL materials loaned to Stanford users for 3 weeks",
+    "renewable": false,
+    "renewalsPolicy": null,
+    "loanable": true,
+    "loansPolicy": {
+      "period": {
+        "duration": 3,
+        "intervalId": "Weeks"
+      },
+      "fixedDueDateSchedule": null
+    },
+    "requestManagement": null
+  },
+  {
     "id": "14c7a29b-9d4b-4f35-ba19-2719651b275a",
     "name": "7day-norenew-15mingrace",
     "description": "7 day reserves  Education reserves ",
@@ -248,6 +264,22 @@
         "renewItemsWithRequest": null
       }
     }
+  },
+  {
+    "id": "3c104cef-e1ff-4c29-a2b5-a8c09712b59f",
+    "name": "6week-norenew-7daygrace",
+    "description": "Loan policy for ILL materials loaned to Stanford users for 6 weeks",
+    "renewable": false,
+    "renewalsPolicy": null,
+    "loanable": true,
+    "loansPolicy": {
+      "period": {
+        "duration": 6,
+        "intervalId": "Weeks"
+      },
+      "fixedDueDateSchedule": null
+    },
+    "requestManagement": null
   },
   {
     "id": "3efe7693-3357-4f9b-999d-a271f86019b0",
@@ -602,6 +634,22 @@
       "period": {
         "duration": 1,
         "intervalId": "Days"
+      },
+      "fixedDueDateSchedule": null
+    },
+    "requestManagement": null
+  },
+  {
+    "id": "7893ccde-7c8c-4f20-ade1-1aff3b2d16a1",
+    "name": "2week-norenew-7daygrace",
+    "description": "Loan policy for ILL materials loaned to Stanford users for 2 weeks",
+    "renewable": false,
+    "renewalsPolicy": null,
+    "loanable": true,
+    "loansPolicy": {
+      "period": {
+        "duration": 2,
+        "intervalId": "Weeks"
       },
       "fixedDueDateSchedule": null
     },
