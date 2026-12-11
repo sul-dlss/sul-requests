@@ -5,14 +5,30 @@
 class SendOtpJob < ApplicationJob
   queue_as :default
 
-  def perform(email)
-    user = User.find_or_create_by(email: email)
+  retry_on FolioClient::Error, Faraday::Error, attempts: 3 do |_job, error|
+    Honeybadger.notify(error)
+  end
 
-    if user.sunetid.present? || user.library_id.present?
-      Honeybadger.notify('Unable to send OTP challenge for authenticated users')
+  def perform(email)
+    if authenticated_user?(email:) || active_folio_patron?(email:)
+      UserMailer.access_code_unavailable(email:).deliver_now
+      Honeybadger.notify('Visitor access code withheld; account help email sent')
       return
     end
 
+    user = User.find_or_create_by(email: email)
     UserMailer.otp_challenge(user, user.totp.now).deliver_now
+  end
+
+  private
+
+  def authenticated_user?(email:)
+    User.where('LOWER(email) = ?', email.downcase).any? do |user|
+      user.sunetid.present? || user.library_id.present?
+    end
+  end
+
+  def active_folio_patron?(email:)
+    FolioClient.new.find_users('personal.email': email, active: 'true').any?
   end
 end
