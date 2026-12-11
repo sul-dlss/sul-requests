@@ -108,4 +108,20 @@ RSpec.describe FolioClient do
       end
     end
   end
+
+  describe '#find_users' do
+    it 'returns all matching users' do
+      stub_request(:get, 'https://okapi.example.edu/users')
+        .with(query: { query: 'personal.email=="someone@example.com"' })
+        .to_return(body: { users: [{ id: '1' }, { id: '2' }] }.to_json)
+
+      expect(client.find_users('personal.email': 'someone@example.com')).to eq [{ 'id' => '1' }, { 'id' => '2' }]
+    end
+
+    it 'raises an error when FOLIO does not respond successfully' do
+      stub_request(:get, 'https://okapi.example.edu/users').with(query: hash_including({})).to_return(status: 500)
+
+      expect { client.find_users(username: 'someone') }.to raise_error(FolioClient::Error)
+    end
+  end
 end
