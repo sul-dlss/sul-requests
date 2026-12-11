@@ -148,6 +148,22 @@
     "requestManagement": null
   },
   {
+    "id": "2f0d43ba-d23a-4792-983f-94fa32e783f1",
+    "name": "6week-norenew-7daygrace",
+    "description": "Loan policy for ILL materials loaned to Stanford users for 6 weeks",
+    "renewable": false,
+    "renewalsPolicy": null,
+    "loanable": true,
+    "loansPolicy": {
+      "period": {
+        "duration": 6,
+        "intervalId": "Weeks"
+      },
+      "fixedDueDateSchedule": null
+    },
+    "requestManagement": null
+  },
+  {
     "id": "32872e02-34b2-49b2-b0dd-d3684c5bf246",
     "name": "7day-1renew-3daygrace",
     "description": "Loan policy for Media items",
@@ -500,6 +516,22 @@
     "requestManagement": null
   },
   {
+    "id": "6973c2ce-29d8-4105-bccf-b1297891725f",
+    "name": "2week-norenew-7daygrace",
+    "description": "Loan policy for ILL materials loaned to Stanford users for 2 weeks",
+    "renewable": false,
+    "renewalsPolicy": null,
+    "loanable": true,
+    "loansPolicy": {
+      "period": {
+        "duration": 2,
+        "intervalId": "Weeks"
+      },
+      "fixedDueDateSchedule": null
+    },
+    "requestManagement": null
+  },
+  {
     "id": "6f7d77e8-1def-4e17-a160-3c4065ac3ef3",
     "name": "1yearfixed-4renew-7daygrace",
     "description": "Loan policy for monographs owned by SUL loaned to faculty.",
@@ -793,6 +825,22 @@
       "period": {
         "duration": 1,
         "intervalId": "Days"
+      },
+      "fixedDueDateSchedule": null
+    },
+    "requestManagement": null
+  },
+  {
+    "id": "840afc47-d970-4d24-8530-c05cedffa364",
+    "name": "3week-norenew-7daygrace",
+    "description": "Loan policy for ILL materials loaned to Stanford users for 2 weeks",
+    "renewable": false,
+    "renewalsPolicy": null,
+    "loanable": true,
+    "loansPolicy": {
+      "period": {
+        "duration": 3,
+        "intervalId": "Weeks"
       },
       "fixedDueDateSchedule": null
     },
