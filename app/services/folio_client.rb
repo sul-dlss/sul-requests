@@ -398,6 +398,13 @@ class FolioClient
     user
   end
 
+  def find_users(**query)
+    response = get('/users', params: { query: CqlQuery.new(**query).to_query })
+    check_response(response, title: 'Find users', context: query)
+
+    parse_json(response)&.dig('users') || []
+  end
+
   private
 
   def update_request(request_id, request_data_updates)

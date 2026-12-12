@@ -12,4 +12,11 @@ class UserMailer < ApplicationMailer
       subject: 'Your one-time code'
     )
   end
+
+  def access_code_unavailable(email:)
+    mail(
+      to: email,
+      subject: 'Action needed to complete your Stanford Libraries request'
+    )
+  end
 end

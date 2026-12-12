@@ -18,6 +18,37 @@ RSpec.describe FolioClient do
     it { is_expected.not_to include 'pass' }
   end
 
+  describe '#find_users' do
+    before do
+      stub_request(:get, 'https://okapi.example.edu/users')
+        .with(query: { query: 'personal.email=="visitor@example.com" and active=="true"' })
+        .to_return(status:, body: { users: }.to_json)
+    end
+
+    let(:status) { 200 }
+    let(:users) { [{ 'id' => '1', 'active' => true }] }
+
+    it 'filters by email and active status' do
+      expect(client.find_users('personal.email': 'visitor@example.com', active: 'true')).to eq(users)
+    end
+
+    context 'without a matching active account' do
+      let(:users) { [] }
+
+      it 'returns no users' do
+        expect(client.find_users('personal.email': 'visitor@example.com', active: 'true')).to be_empty
+      end
+    end
+
+    context 'when FOLIO returns an error' do
+      let(:status) { 500 }
+
+      it 'raises instead of treating the failed lookup as no match' do
+        expect { client.find_users('personal.email': 'visitor@example.com', active: 'true') }.to raise_error(FolioClient::Error)
+      end
+    end
+  end
+
   describe '#pay_fines' do
     let(:user_id) { '513a9054-5897-11ee-8c99-0242ac120002' }
     let(:fine) { instance_double(Folio::Account, key: '4085f2b8-80f4-431d-ac3c-25cc2b62d4f6') }
