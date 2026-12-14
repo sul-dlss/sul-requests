@@ -1,4 +1,4 @@
-  <div class="col alert alert-info">
+  <%= render AlertComponent.new(type: :info, classes: ['col'], with_icon: false) do %>
     We noticed your library account has designated proxies, individuals authorized to place requests and borrow
     materials on your behalf.  Sharing this request enables them to track its status.  Your library proxies are:
     <div class="mt-2">
@@ -8,7 +8,7 @@
         <% end %>
         </ul>
     </div>
-  </div>
+  <% end %>
   <div class="col pe-0">
     <div class="mt-2">
       Do you want to share this request with your proxies?
