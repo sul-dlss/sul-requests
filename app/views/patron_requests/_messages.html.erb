@@ -1,5 +1,5 @@
 <% if messages.any? %>
-  <%= render AlertComponent.new(type: :warning, classes: ['col-lg-8'], dismissable: true, dismiss_key: "broadcast-messages") do %>
+  <%= render AlertComponent.new(type: :warning, classes: ['col-lg-8', 'mt-3'], dismissable: true, dismiss_key: "broadcast-messages") do %>
     <%= render messages %>
   <% end %>
 <% end %>
