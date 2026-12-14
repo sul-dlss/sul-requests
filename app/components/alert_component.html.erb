@@ -1,4 +1,4 @@
-<div role="alert" class="<%= classes.join(' ') %> d-flex shadow-sm align-items-center">
+<div role="alert" class="<%= classes.join(' ') %> d-flex shadow-sm align-items-center" <% if dismiss_key.present? %>data-controller="remember" data-remember-key-value="<%= dismiss_key %>"<% end %>>
   <% if with_icon %>
     <div role="img" aria-label="<%= aria_label %>" class="<%= icon_class %> fs-3 me-3 align-self-center d-flex justify-content-center"></div>
   <% end %>
@@ -6,6 +6,6 @@
     <div><%= content %></div>
   </div>
   <% if dismissable? %>
-    <button type="button" class="btn-close align-self-baseline" data-bs-dismiss="alert" aria-label="Close"></button>
+    <button type="button" class="btn-close align-self-baseline ms-auto" data-bs-dismiss="alert" aria-label="Close" <% if dismiss_key.present? %>data-action="click->remember#dismiss"<% end %>></button>
   <% end %>
 </div>
