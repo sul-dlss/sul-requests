@@ -13,22 +13,18 @@
 <% end %>
 
 <%= turbo_stream.update 'new-appt-alert' do %>
-  <div class="alert alert-success alert-dismissible shadow-sm d-flex align-items-center">
-    <div role="img" aria-label="Success icon" class="bi bi-check-circle-fill text-success fs-3 me-3"></div>
-    <div class="text-body">
-      <ul class="mb-0">
-        <li class="fw-semibold">
-          <span class="fw-normal">New appointment: </span><%= render AppointmentTimeRangeComponent.new(appointment: @appointment, location: @appointment.reading_room.name) %>
-        </li>
-        <% if @appointment.item_limit %>
-          <li>Up to <%= @appointment.item_limit %> items can be scheduled for this appointment.</li>
-          <% else %>
-          <li>Items can be scheduled for this appointment.</li>
-        <% end %>
-      </ul>
-    </div>
-    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-  </div>
+  <%= render AlertComponent.new(type: :success, dismissable: true, classes: ['alert-dismissible'], icon_classes: ['text-success']) do %>
+    <ul class="mb-0">
+      <li class="fw-semibold">
+        <span class="fw-normal">New appointment: </span><%= render AppointmentTimeRangeComponent.new(appointment: @appointment, location: @appointment.reading_room.name) %>
+      </li>
+      <% if @appointment.item_limit %>
+        <li>Up to <%= @appointment.item_limit %> items can be scheduled for this appointment.</li>
+        <% else %>
+        <li>Items can be scheduled for this appointment.</li>
+      <% end %>
+    </ul>
+  <% end %>
 <% end %>
 
 <%= turbo_stream.update 'aeon_appointments' do %>
