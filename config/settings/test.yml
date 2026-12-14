@@ -28,3 +28,6 @@ folio:
 
 aeon:
   date_picker_availability_enabled: false
+
+global_alerts:
+  enabled: false

@@ -138,6 +138,7 @@ gem "view_component", "~> 4.0"
 gem "lookbook"
 gem "parslet"
 
+gem 'global_alerts'
 gem 'recaptcha'
 gem 'warden'
 gem 'rack-attack'
