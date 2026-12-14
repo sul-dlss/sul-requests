@@ -26,9 +26,9 @@
   <% end %>
 
   <% if message.text.length > 0 %>
-    <div class="text alert alert-warning">
+    <%= render AlertComponent.new(type: :warning, dismissable: true) do %>
       <%= render message %>
-    </div>
+    <% end %>
   <% end %>
 
   </div>

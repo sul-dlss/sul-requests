@@ -115,9 +115,9 @@ RSpec.describe 'Viewing all requests' do
         visit messages_path
 
         expect(Message.count).to be 1
-        expect(page).to have_css('.text.alert', text: 'MyText')
+        expect(page).to have_css('.alert', text: 'MyText')
         click_on 'Delete message'
-        expect(page).to have_no_css('.text.alert', text: 'MyText')
+        expect(page).to have_no_css('.alert', text: 'MyText')
         expect(Message.count).to be_zero
       end
     end
