@@ -178,7 +178,6 @@ GEM
       faraday (~> 2.0)
     ffi (1.17.4)
     ffi (1.17.4-arm64-darwin)
-    ffi (1.17.4-x86_64-darwin)
     ffi (1.17.4-x86_64-linux-gnu)
     global_alerts (0.8.0)
       http
@@ -188,7 +187,6 @@ GEM
     hashdiff (1.3.0)
     herb (0.11.3)
     herb (0.11.3-arm64-darwin)
-    herb (0.11.3-x86_64-darwin)
     herb (0.11.3-x86_64-linux-gnu)
     honeybadger (6.10.3)
       logger
@@ -299,8 +297,6 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.7-arm64-darwin)
       racc (~> 1.4)
-    nokogiri (1.19.7-x86_64-darwin)
-      racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-gnu)
       racc (~> 1.4)
     okcomputer (1.20.0)
@@ -314,7 +310,6 @@ GEM
     parslet (2.0.0)
     pg (1.7.1)
     pg (1.7.1-arm64-darwin)
-    pg (1.7.1-x86_64-darwin)
     pg (1.7.1-x86_64-linux)
     postgresql (1.0.0)
       pg
@@ -323,7 +318,6 @@ GEM
     prettyprint (0.2.1)
     prism (2.3.0)
     prism (2.3.0-arm64-darwin)
-    prism (2.3.0-x86_64-darwin)
     prism (2.3.0-x86_64-linux-gnu)
     propshaft (1.3.2)
       actionpack (>= 7.0.0)
@@ -480,7 +474,6 @@ GEM
     sqlite3 (2.10.2)
       mini_portile2 (~> 2.8.0)
     sqlite3 (2.10.2-arm64-darwin)
-    sqlite3 (2.10.2-x86_64-darwin)
     sqlite3 (2.10.2-x86_64-linux-gnu)
     sshkit (1.25.1)
       base64
@@ -538,7 +531,6 @@ GEM
 PLATFORMS
   arm64-darwin
   ruby
-  x86_64-darwin
   x86_64-linux
 
 DEPENDENCIES
