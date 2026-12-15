@@ -447,6 +447,8 @@ RECAPTCHA:
   SECRET_KEY: 6Lc6BAAAAAAAAKN3DRm6VA_xxxxxxxxxxxxxxxxx
 EMAIL_TO: yolo@example.com
 
+global_alerts:
+  enabled: true
 
 # paging schedule:
 # when the request comes in

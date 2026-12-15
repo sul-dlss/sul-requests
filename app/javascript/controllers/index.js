@@ -111,3 +111,6 @@ application.register("submit-gate", SubmitGateController)
 
 import PopoverController from "./popover_controller"
 application.register("popover", PopoverController)
+
+import GlobalAlertController from "./global_alert_controller"
+application.register("global-alert", GlobalAlertController)

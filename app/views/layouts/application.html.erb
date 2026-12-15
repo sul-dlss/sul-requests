@@ -32,6 +32,7 @@
         <a href="#main" class="element-invisible element-focusable" data-turbo="false">Skip to main content</a>
       </div>
     </nav>
+    <%= render GlobalAlertComponent.new(Settings.local_alert || GlobalAlerts::Alert.active) if Settings.global_alerts.enabled %>
     <header>
       <div class="identity-bar">
         <div class="container">
