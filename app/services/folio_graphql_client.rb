@@ -4,6 +4,8 @@ require 'http'
 
 # Calls the folio-graphql endpoint
 class FolioGraphqlClient
+  class Error < StandardError; end
+
   DEFAULT_HEADERS = {
     accept: 'application/json, text/plain',
     content_type: 'application/json'
@@ -302,7 +304,10 @@ class FolioGraphqlClient
     data.dig('data', 'user')
   end
 
-  def extended_patron_info(patron_uuid)
+  # @param attempts [Integer] how many times to query before giving up when FOLIO returns errors and no patron data.
+  #   FOLIO nulls out the whole patron when a nested lookup (e.g. a loan) fails, which is usually transient.
+  # @raise [FolioGraphqlClient::Error] when FOLIO returns errors and no patron data after all attempts
+  def extended_patron_info(patron_uuid, attempts: 2)
     data = post_json('/', json: {
                        query: "query Query($patronId: UUID!) {
                                 patron(id: $patronId) {
@@ -489,9 +494,14 @@ class FolioGraphqlClient
                        variables: { patronId: patron_uuid }
                      })
 
-    Honeybadger.notify(data['errors'].pluck('message').join("\n"), context: { patron_uuid: }) if data.key?('errors')
+    patron = data.dig('data', 'patron')
+    return patron unless data.key?('errors')
 
-    data.dig('data', 'patron')
+    message = notify_errors(data, patron_uuid:)
+    return patron if patron
+    return extended_patron_info(patron_uuid, attempts: attempts - 1) if attempts > 1
+
+    raise Error, "Unable to retrieve patron #{patron_uuid} from FOLIO: #{message}"
   end
 
   def call_number_fields
@@ -629,6 +639,14 @@ class FolioGraphqlClient
   end
 
   private
+
+  # Report GraphQL errors to Honeybadger
+  # @return [String] the error messages
+  def notify_errors(data, **context)
+    data['errors'].pluck('message').join("\n").tap do |message|
+      Honeybadger.notify(message, context:)
+    end
+  end
 
   def parse(response)
     return nil if response.body.empty?
