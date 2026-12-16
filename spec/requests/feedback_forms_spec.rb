@@ -6,6 +6,13 @@ RSpec.describe 'FeedbackForm', type: :feature do
   let(:user) { create(:sso_user) }
 
   context 'when not logged in' do
+    it 'keeps the visitor and feedback Name fields distinct' do
+      visit root_path
+
+      expect(page).to have_field(id: 'name', count: 1, visible: :all)
+      expect(page).to have_field('Name', id: 'feedback_name', visible: :all)
+    end
+
     it 'reCAPTCHA challenge is present' do
       visit feedback_form_path
       expect(page).to have_css '.requests-captcha'
@@ -22,6 +29,7 @@ RSpec.describe 'FeedbackForm', type: :feature do
 
       expect(page).to have_text 'Send feedback'
       expect(page).to have_no_css '.requests-captcha'
+      expect(page).to have_no_text 'Reporting from'
     end
   end
 
@@ -32,7 +40,7 @@ RSpec.describe 'FeedbackForm', type: :feature do
       visit root_path
       click_on 'Feedback'
       expect(page).to have_css('#feedback-form.modal.show', visible: :visible)
-      expect(page).to have_css('.modal-title', text: 'Send Feedback')
+      expect(page).to have_css('.modal-title', text: 'Send feedback')
     end
 
     # TODO_SW_2024: Wait for page after homepage to be created to add

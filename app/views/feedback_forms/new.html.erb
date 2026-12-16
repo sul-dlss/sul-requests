@@ -1,6 +1,10 @@
-<% reporting_url = request.referer %>
-<h1 class="mt-2 mx-3">Send feedback</h1>
-<div class="bg-stanford-10-black py-1 px-2 my-0 mx-3">
-  Reporting from: <span class="reporting-from-field"><%= reporting_url %></span>
+<div class="col-lg-8 mx-auto">
+  <h1 class="mt-2 mx-3">Send feedback</h1>
+  <% if request.referer.present? %>
+    <div class="d-flex gap-1 bg-stanford-10-black py-1 px-2 my-0 mx-3">
+      <span class="flex-shrink-0">Reporting from:</span>
+      <span class="text-break"><%= request.referer %></span>
+    </div>
+  <% end %>
+  <%= render Feedback::StandaloneComponent.new(reporting_url: request.referer) %>
 </div>
-<%= render 'feedback_forms/form', close_button: false, reporting_url: reporting_url %>

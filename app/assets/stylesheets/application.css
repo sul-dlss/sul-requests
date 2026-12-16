@@ -958,7 +958,6 @@ main:not(:has(#requests li:not([hidden]), turbo-frame[busy])) .no-requests {
   pointer-events: none;
 }
 
-/* Everything after: remove when we add feedback form to component library */
 #feedback-form .new-tab-link {
   width: 100%;
   @media (min-width: 576px) {
