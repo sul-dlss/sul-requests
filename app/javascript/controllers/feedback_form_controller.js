@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { Modal } from "bootstrap"
 
 export default class extends Controller {
   static targets = ["userAgent", "viewport", "errors", "networkError"]
@@ -6,6 +7,10 @@ export default class extends Controller {
   connect() {
     this.userAgentTarget.value = navigator.userAgent
     this.viewportTarget.value = `width:${window.innerWidth} height:${window.innerHeight}`
+  }
+
+  hideModal() {
+    Modal.getInstance(this.element)?.hide()
   }
 
   submitEnd(event) {

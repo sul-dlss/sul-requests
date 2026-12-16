@@ -9,6 +9,7 @@ RSpec.describe Feedback::StandaloneComponent, type: :component do
   end
 
   it 'renders the standalone form with its fields and submit button' do
+    expect(page).to have_field('form_format', type: :hidden, with: 'standalone')
     expect(page).to have_field('url', type: :hidden, with: 'http://www.example.com/some/page')
     expect(page).to have_field('Name') { |field| field[:required].nil? }
     expect(page).to have_field('Email', type: :email) { |field| field[:required] }
