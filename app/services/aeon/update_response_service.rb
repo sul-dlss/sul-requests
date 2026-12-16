@@ -10,11 +10,11 @@ module Aeon
       @updated_requests = Aeon::RequestFinders.new(updated_requests)
     end
 
-    def next_requests
+    def next_requests # rubocop:disable Metrics/AbcSize
       @next_requests ||= begin
         updated_ids = updated_requests.map(&:id)
         arr = (original_requests.reject { |r| updated_ids.include? r.id } + updated_requests).sort_by do |x|
-          [x.title, x.sort_key, -1 * x.creation_date.to_i]
+          [x.title.to_s, x.sort_key, -1 * x.creation_date.to_i]
         end
 
         Aeon::RequestFinders.new(arr)
