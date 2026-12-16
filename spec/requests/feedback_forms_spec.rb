@@ -17,6 +17,33 @@ RSpec.describe 'FeedbackForm', type: :feature do
       visit feedback_form_path
       expect(page).to have_css '.requests-captcha'
     end
+
+    it 'lets visitors correct feedback without resetting the login CAPTCHA', :js do
+      visit root_path
+      click_on 'Feedback'
+      expect(page).to have_css('.g-recaptcha', count: 2, visible: :all)
+      page.execute_script(<<~JS)
+        const widgets = document.querySelectorAll('.g-recaptcha')
+        window.grecaptcha = { reset: id => widgets[id].dataset.reset = 'true' }
+      JS
+
+      within '#feedback-form' do
+        fill_in 'Email', with: 'test@example.com'
+        fill_in 'Message', with: '   '
+        click_on 'Submit'
+
+        expect(page).to have_css('[role="alert"]', text: 'A message is required')
+        expect(page).to have_field('Email', with: 'test@example.com')
+        expect(page).to have_css('.g-recaptcha[data-reset="true"]', visible: :all)
+
+        fill_in 'Message', with: 'Corrected feedback'
+        click_on 'Submit'
+      end
+
+      expect(page).to have_css('.toast', text: 'Thank you!')
+      expect(page).to have_no_css('#feedback-form [role="alert"]', visible: :all)
+      expect(page).to have_css('.g-recaptcha[data-reset="true"]', count: 1, visible: :all)
+    end
   end
 
   context 'without js' do
@@ -43,20 +70,38 @@ RSpec.describe 'FeedbackForm', type: :feature do
       expect(page).to have_css('.modal-title', text: 'Send feedback')
     end
 
-    # TODO_SW_2024: Wait for page after homepage to be created to add
-    # it 'feedback form should be shown filled out and submitted' do
-    #   visit new_patron_request_path({'instance_hrid' => '1234', 'origin_location_code' => 'SAL3'})
-    #   click_on 'Feedback'
-    #   expect(page).to have_css('#feedback-form', visible: :visible)
-    #   expect(page).to have_link 'Cancel'
-    #   within 'form.feedback-form' do
-    #     fill_in('message', with: 'This is only a test')
-    #     fill_in('name', with: 'Ronald McDonald')
-    #     fill_in('to', with: 'test@kittenz.eu')
-    #     click_on 'Send'
-    #   end
-    #   puts page.inspect
-    #   expect(page).to have_css('div.alert-success', text: 'Thank you! Your feedback has been sent.')
-    # end
+    it 'preserves the draft and allows a retry after a network error' do
+      visit root_path
+      click_on 'Feedback'
+      fill_in 'Email', with: 'test@example.com'
+      fill_in 'Message', with: 'My draft'
+      page.execute_script(<<~JS)
+        const originalFetch = window.fetch
+        window.fetch = () => {
+          window.fetch = originalFetch
+          return Promise.reject(new TypeError('Failed to fetch'))
+        }
+      JS
+      click_on 'Submit'
+
+      expect(page).to have_css('#feedback-form [role="alert"]', text: "We couldn't confirm")
+      expect(page).to have_field('Message', with: 'My draft')
+      click_on 'Submit'
+      expect(page).to have_css('.toast', text: 'Thank you!')
+    end
+
+    it 'closes the modal and shows a toast after the feedback is sent' do
+      visit root_path
+      click_on 'Feedback'
+      within '#feedback-form' do
+        fill_in 'Email', with: 'test@example.com'
+        fill_in 'Message', with: 'This is only a test'
+        click_on 'Submit'
+      end
+
+      expect(page).to have_css('.toast', text: "Thank you!\nYour feedback has been sent.")
+      expect(page).to have_no_css('#feedback-form', visible: :visible)
+      expect(ActionMailer::Base.deliveries.last.body).to include('This is only a test')
+    end
   end
 end

@@ -1,4 +1,4 @@
-<%= render ModalComponent.new(id: 'feedback-form', size: :lg) do |component| %>
+<%= render ModalComponent.new(id: 'feedback-form', size: :lg, data: { controller: 'feedback-form' }) do |component| %>
   <% component.with_custom_header do %>
     <div class="d-flex flex-row align-items-center flex-wrap w-100">
       <h2 class="modal-title order-1 me-auto" id="<%= component.title_id %>">Send feedback</h2>
@@ -15,7 +15,7 @@
     </div>
   <% end %>
   <% component.with_body do %>
-    <%= form_with url: feedback_form_path, namespace: :feedback, id: 'feedback-modal-form' do |form| %>
+    <%= form_with url: feedback_form_path, namespace: :feedback, id: 'feedback-modal-form', data: { action: 'turbo:submit-end->feedback-form#submitEnd' } do |form| %>
       <%= render Feedback::FieldsComponent.new(form:, reporting_url: request.original_url) %>
     <% end %>
   <% end %>

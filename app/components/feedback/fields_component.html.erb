@@ -1,8 +1,8 @@
 <span class="d-none">
   <%= form.label :email_address, 'Ignore this text box. It is used to detect spammers. If you enter anything into this text box, your message will not be sent.' %><br>
   <%= form.email_field :email_address %><br>
-  <%= form.hidden_field :user_agent %>
-  <%= form.hidden_field :viewport %>
+  <%= form.hidden_field :user_agent, data: { feedback_form_target: 'userAgent' } %>
+  <%= form.hidden_field :viewport, data: { feedback_form_target: 'viewport' } %>
   <%= form.hidden_field :url, value: reporting_url %>
 </span>
 <div class="mb-3">
@@ -24,3 +24,9 @@
     <%= helpers.recaptcha_tags %>
   </div>
 <% end %>
+<div id="feedback-errors" data-feedback-form-target="errors"></div>
+<template data-feedback-form-target="networkError">
+  <%= render AlertComponent.new(type: :warning) do %>
+    We couldn't confirm that your feedback was sent. Please try again.
+  <% end %>
+</template>
